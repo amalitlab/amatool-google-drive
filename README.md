@@ -53,6 +53,6 @@ Copy `.env.example` to `.env` for a local run (`npm run dev`).
 
 Komodo build → GHCR → internal-only deployment on `komodo_default` (no ports,
 no Traefik) with `--add-host=host.docker.internal:host-gateway` for the
-bare-metal Postgres. Secrets live in the `hadrontool-google-drive` Doppler
+bare-metal Postgres. Secrets live in the `amatool-google-drive` Doppler
 project. See the platform deploy runbook
 (`hrn:node:hadronmemory.com:dev:ops:alpha:deploy-capability-tool`).
