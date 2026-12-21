@@ -3,7 +3,7 @@
 # Built by Komodo from this repo's `main`, pushed to GHCR, deployed on the
 # `komodo_default` network. The service is INTERNAL-ONLY in v1 (no event
 # plane, no public routes) — amalit-server reaches it by container name at
-# http://hadrontool-google-drive:8080. No Traefik router is needed.
+# http://amatool-google-drive:8080. No Traefik router is needed.
 #
 # Secrets are injected at runtime by Doppler (`doppler run --`), matching the
 # other Amalit services — Komodo sets only DOPPLER_TOKEN.
