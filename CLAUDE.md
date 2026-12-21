@@ -6,7 +6,7 @@ internal-only, no event plane. Plan + decisions: amalit-server#749; pattern:
 
 ## Invariants (do not break)
 
-- **Amalit-blind boundary** (`cor:int:030:01`): no platform data, no platform
+- **Hadron-blind boundary** (`cor:int:030:01`): no platform data, no platform
   API calls, no agent names in `src/`. amalit-server authorizes BEFORE calling
   here; this tool never re-implements authorization.
 - **Operation names are the platform drive contract** — `list-files`,
