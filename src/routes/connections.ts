@@ -1,7 +1,7 @@
 /**
  * Connection lifecycle — internal plane (bearer-gated).
  *
- * OAuth handoff (#396 pattern): hadron-server owns the user-facing flow and
+ * OAuth handoff (#396 pattern): amalit-server owns the user-facing flow and
  * the callback URL; this tool owns the client secret and the tokens. Core's
  * callback forwards the authorization code here; the tool exchanges it,
  * derives the account identity (ID-token claims first, OpenID userinfo

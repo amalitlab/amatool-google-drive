@@ -1,7 +1,7 @@
 /**
  * Typed error catalog — the capability-tool error contract.
  *
- * Codes are the PUBLIC surface: hadron-server's client passes them through
+ * Codes are the PUBLIC surface: amalit-server's client passes them through
  * to GraphQL `extensions` / MCP errors verbatim, so their meanings must stay
  * stable. New codes may be added; existing ones never change meaning. The
  * catalog is the spec 002 family shared by the email/calendar tools
@@ -200,7 +200,7 @@ export function retryAfterSeconds(headers: { get?: (name: string) => string | nu
  * already typed passes through; unknown shapes become provider_unavailable
  * (transient by default — never pretend success).
  *
- * Google specifics (same taxonomy as hadrontool-gmail/google-cal): rate
+ * Google specifics (same taxonomy as amatool-gmail/google-cal): rate
  * limiting arrives as 429 OR as 403 with a quota reason; a dead grant
  * surfaces as 401 or an auth-class 403 reason (or the token endpoint's 400
  * invalid_grant, mapped in auth.ts before it gets here). Non-auth 403s

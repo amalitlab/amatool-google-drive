@@ -7,7 +7,7 @@
  *
  * The provider returns lightly-parsed Google shapes (GoogleDriveFile etc.);
  * the ops layer owns the final provider-neutral normalization, mirroring the
- * hadrontool-gmail/google-cal split.
+ * amatool-gmail/google-cal split.
  */
 
 export interface TokenResponse {

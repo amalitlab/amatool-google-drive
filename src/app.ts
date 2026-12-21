@@ -46,7 +46,7 @@ export function createApp(db: Db, provider: GoogleDriveProvider): Express {
 
   app.get('/info', requireToolToken, (_req, res) => {
     res.json({
-      name: 'hadrontool-google-drive',
+      name: 'amatool-google-drive',
       version: VERSION,
       provider: 'google-drive',
       operations: Object.keys(OPERATIONS),

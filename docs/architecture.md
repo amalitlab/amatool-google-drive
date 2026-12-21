@@ -1,13 +1,13 @@
-# hadrontool-google-drive — architecture
+# amatool-google-drive — architecture
 
 ## v1 (shipped surface)
 
-Stateful, internal-only capability tool on the `hadrontool-google-cal`
+Stateful, internal-only capability tool on the `amatool-google-cal`
 template. One request/reply plane:
 
 ```
-hadron-server ──bearer──▶ POST /ops/<operation>     (drive contract)
-hadron-server ──bearer──▶ /connections*             (OAuth handoff, identity)
+amalit-server ──bearer──▶ POST /ops/<operation>     (drive contract)
+amalit-server ──bearer──▶ /connections*             (OAuth handoff, identity)
 ```
 
 - **Connections**: core's `/auth/google-drive/callback` forwards the OAuth
@@ -29,7 +29,7 @@ hadron-server ──bearer──▶ /connections*             (OAuth handoff, id
 
 ## Scope posture
 
-`drive.readonly` (read ALL files — the ingestion decision, hadron-server#749)
+`drive.readonly` (read ALL files — the ingestion decision, amalit-server#749)
 is a **restricted** scope: the consent screen needs CASA verification for
 production; in Testing status refresh tokens die after 7 days and the user cap
 is 100. `drive.file` scopes the write side to files this app created — the

@@ -4,9 +4,9 @@
  * Operation names follow the spec 002 style the email/calendar tools use.
  * These names ARE the platform's drive contract: a future ms-drive sibling
  * (OneDrive/SharePoint over Microsoft Graph) must implement the same names
- * byte-for-byte, and hadron-server's ConnectionGrant scope table
+ * byte-for-byte, and amalit-server's ConnectionGrant scope table
  * (src/lib/emailOperationScopes.ts) maps the read operations to `drive.read`.
- * hadron-server calls POST /ops/<name>; nothing Google-specific leaks out of
+ * amalit-server calls POST /ops/<name>; nothing Google-specific leaks out of
  * this layer — `format` is a neutral vocabulary (markdown/text/html) the
  * provider satisfies however it can (Google: native markdown export; a
  * Graph sibling would convert docx tool-side).

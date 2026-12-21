@@ -1,12 +1,12 @@
-# hadrontool-google-drive — Google Drive tool.
+# amatool-google-drive — Google Drive tool.
 #
 # Built by Komodo from this repo's `main`, pushed to GHCR, deployed on the
 # `komodo_default` network. The service is INTERNAL-ONLY in v1 (no event
-# plane, no public routes) — hadron-server reaches it by container name at
+# plane, no public routes) — amalit-server reaches it by container name at
 # http://hadrontool-google-drive:8080. No Traefik router is needed.
 #
 # Secrets are injected at runtime by Doppler (`doppler run --`), matching the
-# other Hadron services — Komodo sets only DOPPLER_TOKEN.
+# other Amalit services — Komodo sets only DOPPLER_TOKEN.
 FROM node:22-slim
 
 WORKDIR /app
