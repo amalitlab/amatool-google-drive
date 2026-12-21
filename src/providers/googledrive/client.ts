@@ -26,7 +26,7 @@ const BASE = 'https://www.googleapis.com/drive/v3';
 const UPLOAD_BASE = 'https://www.googleapis.com/upload/drive/v3';
 const REQUEST_TIMEOUT_MS = 30000;
 /** Inline 429 retry budget: beyond this the typed provider_rate_limited
- *  propagates — the caller (hadron-server) times out around 30s, so sleeping
+ *  propagates — the caller (amalit-server) times out around 30s, so sleeping
  *  longer here would answer nobody and can double mutations. */
 const MAX_INLINE_RETRY_AFTER_S = 10;
 
@@ -326,7 +326,7 @@ export const googleDriveProvider: GoogleDriveProvider = {
         mimeType: GOOGLE_DOC_MIME,
         ...(input.folderId ? { parents: [input.folderId] } : {}),
       };
-      const boundary = `hadron-${randomUUID()}`;
+      const boundary = `amalit-${randomUUID()}`;
       const body = [
         `--${boundary}`,
         'Content-Type: application/json; charset=UTF-8',

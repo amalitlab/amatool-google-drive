@@ -1,7 +1,7 @@
 {
-  "name": "@hadron/hadrontool-google-drive",
+  "name": "@amalit/amatool-google-drive",
   "version": "0.1.0",
-  "description": "Hadron Google Drive tool — owns the Google Drive provider relationship: OAuth tokens and file operations (list/search/export/create-doc), behind a provider-neutral HTTP surface.",
+  "description": "Amalit Google Drive tool — owns the Google Drive provider relationship: OAuth tokens and file operations (list/search/export/create-doc), behind a provider-neutral HTTP surface.",
   "type": "module",
   "main": "dist/index.js",
   "engines": {
@@ -17,7 +17,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "db:push": "prisma db push",
-    "db:test-setup": "DATABASE_URL=postgresql://holger@localhost:5432/hadrontool_google_drive_test prisma db push"
+    "db:test-setup": "DATABASE_URL=postgresql://holger@localhost:5432/amatool_google_drive_test prisma db push"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.8.0",

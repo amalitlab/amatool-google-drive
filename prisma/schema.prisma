@@ -1,13 +1,13 @@
-// hadrontool-google-drive — the tool's OWN small database.
+// amatool-google-drive — the tool's OWN small database.
 //
-// Boundary (hadron-server#396 pattern): this tool owns everything
+// Boundary (amalit-server#396 pattern): this tool owns everything
 // provider-specific — encrypted Google refresh tokens and idempotency
-// records. hadron-server keeps only the connection identity record and runs
+// records. amalit-server keeps only the connection identity record and runs
 // authorization BEFORE it ever calls this service; there are zero Google
 // Drive columns in core.
 //
 // v1 is the operations plane only (no Drive change-watch channels), so
-// unlike hadrontool-gmail there is no watch state, no notification dedupe
+// unlike amatool-gmail there is no watch state, no notification dedupe
 // ledger — see docs/architecture.md for the v2 sync-plane sketch.
 
 generator client {
@@ -25,7 +25,7 @@ enum ConnectionStatus {
 }
 
 /// One connected Google Drive account. The `id` is returned to
-/// hadron-server at creation time and is the `connectionId` every operation
+/// amalit-server at creation time and is the `connectionId` every operation
 /// call carries.
 model Connection {
   id              String           @id @default(cuid())

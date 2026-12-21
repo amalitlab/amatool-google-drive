@@ -1,13 +1,13 @@
-# Agent dev guide — hadrontool-google-drive
+# Agent dev guide — amatool-google-drive
 
-Google Drive capability tool on the `hadrontool-google-cal` template: stateful,
-internal-only, no event plane. Plan + decisions: hadron-server#749; pattern:
+Google Drive capability tool on the `amatool-google-cal` template: stateful,
+internal-only, no event plane. Plan + decisions: amalit-server#749; pattern:
 `hrn:node:hadronmemory.com:dev:capability-tool-pattern`.
 
 ## Invariants (do not break)
 
-- **Hadron-blind boundary** (`cor:int:030:01`): no platform data, no platform
-  API calls, no agent names in `src/`. hadron-server authorizes BEFORE calling
+- **Amalit-blind boundary** (`cor:int:030:01`): no platform data, no platform
+  API calls, no agent names in `src/`. amalit-server authorizes BEFORE calling
   here; this tool never re-implements authorization.
 - **Operation names are the platform drive contract** — `list-files`,
   `search-files`, `get-file`, `export-file`, `download-file`, `create-doc`.
@@ -30,7 +30,7 @@ internal-only, no event plane. Plan + decisions: hadron-server#749; pattern:
 
 ```bash
 npm run typecheck          # prisma generate + tsc --noEmit
-npm test                   # vitest against hadrontool_google_drive_test
+npm test                   # vitest against amatool_google_drive_test
 npm run db:test-setup      # prisma db push to the test DB (after schema edits)
 npm run dev                # tsx watch, .env-configured
 ```

@@ -1,14 +1,14 @@
 /**
  * Google OAuth 2.0 Authorization Code flow (delegated Drive scopes).
  *
- * Hadron owns ONE Google OAuth client for Drive connections; this tool holds
- * its client secret — hadron-server only builds the user-facing authorize
+ * Amalit owns ONE Google OAuth client for Drive connections; this tool holds
+ * its client secret — amalit-server only builds the user-facing authorize
  * URL (client id is public, mirrored there as GOOGLE_DRIVE_CLIENT_ID). The
  * authorize URL MUST carry `access_type=offline&prompt=consent` or Google
  * returns no refresh token; the connections route surfaces that as a typed
  * error.
  *
- * Same flow as hadrontool-gmail/google-cal's auth modules; only the scopes
+ * Same flow as amatool-gmail/google-cal's auth modules; only the scopes
  * differ. NOTE: `drive.readonly` is a RESTRICTED scope (Gmail-tier CASA
  * verification; Testing-status consent screens cap at 100 users with 7-day
  * refresh tokens) — see docs/architecture.md for the GCP client choice.
@@ -28,7 +28,7 @@ function credentials(): { clientId: string; clientSecret: string } {
   return { clientId: config.googleClientId, clientSecret: config.googleClientSecret };
 }
 
-/** Exchange the authorization code for tokens. The redirectUri must equal the one used on the authorize URL (hadron-server's callback). */
+/** Exchange the authorization code for tokens. The redirectUri must equal the one used on the authorize URL (amalit-server's callback). */
 export async function exchangeGoogleCode(code: string, redirectUri: string): Promise<TokenResponse> {
   const { clientId, clientSecret } = credentials();
   const body = new URLSearchParams({

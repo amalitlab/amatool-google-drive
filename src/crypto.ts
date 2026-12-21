@@ -1,7 +1,7 @@
 /**
  * AES-256-GCM encryption for refresh tokens at rest.
  *
- * Wire format matches the other Hadron services (iv(12) ‖ authTag(16) ‖
+ * Wire format matches the other Amalit services (iv(12) ‖ authTag(16) ‖
  * ciphertext, base64). The KEY is this tool's own TOKEN_ENCRYPTION_KEY —
  * neither core's key nor any sibling tool's key ever ships here.
  */

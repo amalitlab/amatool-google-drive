@@ -1,20 +1,20 @@
-# hadrontool-google-drive
+# amatool-google-drive
 
-Hadron capability tool for **Google Drive** — the platform's ingestion + export
+Amalit capability tool for **Google Drive** — the platform's ingestion + export
 bridge to a user's Drive: list/search files, export Google Docs (and Sheets /
 Slides / text files) as text for "import my GDocs", and create a **new** Google
-Doc from markdown ("save this Hadron node as a GDoc").
+Doc from markdown ("save this Amalit node as a GDoc").
 
-Part of the `hadrontool-*` family (hadron-server#396 pattern): this tool owns
+Part of the `amatool-*` family (amalit-server#396 pattern): this tool owns
 the Google provider relationship — the OAuth client secret, the encrypted
 refresh tokens, the Drive API calls — behind a provider-neutral HTTP surface.
-hadron-server stays the front door: it authorizes every request **before**
+amalit-server stays the front door: it authorizes every request **before**
 calling this service and stores only the connection identity. The tool is
-Hadron-blind (spec `cor:int:030:01`): no platform data, no platform API access.
+Amalit-blind (spec `cor:int:030:01`): no platform data, no platform API access.
 
 ## Shape
 
-- **Archetype:** stateful, internal-only (the `hadrontool-google-cal` template).
+- **Archetype:** stateful, internal-only (the `amatool-google-cal` template).
   Own Postgres DB (connections + idempotency ledger); no public routes; no
   event plane in v1 (see `docs/architecture.md` for the Changes-API v2 sketch).
 - **Scopes:** `drive.readonly` (read all files — **restricted** scope, CASA
@@ -42,7 +42,7 @@ the same names byte-for-byte.
 ```bash
 npm install
 npm run typecheck
-createdb hadrontool_google_drive_test   # once
+createdb amatool_google_drive_test   # once
 npm run db:test-setup                   # push schema to the test DB
 npm test
 ```
@@ -53,6 +53,6 @@ Copy `.env.example` to `.env` for a local run (`npm run dev`).
 
 Komodo build → GHCR → internal-only deployment on `komodo_default` (no ports,
 no Traefik) with `--add-host=host.docker.internal:host-gateway` for the
-bare-metal Postgres. Secrets live in the `hadrontool-google-drive` Doppler
+bare-metal Postgres. Secrets live in the `amatool-google-drive` Doppler
 project. See the platform deploy runbook
 (`hrn:node:hadronmemory.com:dev:ops:alpha:deploy-capability-tool`).
